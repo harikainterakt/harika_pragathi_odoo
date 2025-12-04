@@ -1,0 +1,690 @@
+
+<odoo>
+
+  <!-- 
+   -->
+    <record id="graph_layout" model="website.menu">
+        <field name="name">Graph Plotting</field>
+        <field name="url">/graph layout</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">80</field>
+    </record>
+
+
+
+    <template id="graph_page_template_layout" name="Graph Page">
+        <t t-call="website.layout">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/graph layout"><i class="fa fa-home"/></a></li>
+                </ol>
+            </nav>
+            
+            <div class="my-layout-container">
+                <div class="my-l-container">
+                    <h1 class="land-layout">Land Layout</h1>
+                    <div class="g box-1" id="g-a"><a t-att-href="'/graph'" >Green House-A</a></div>
+                    <div class="g box-2" id="g-b"><a t-att-href="'/graph'">Green House-B</a></div>
+                    <div class="g box-3" id="g-c"><a t-att-href="'/graph'">Green House-C</a></div>
+                    <div class="g box-4" id="g-d"><a t-att-href="'/graph'">Green House-D</a></div>
+ 
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <!-- ******************************graph template************************************************* -->
+
+
+    <template id="graph_greenhouses_openland_template" name="Greenhouses openlands page">
+        <t t-call="website.layout">
+            <t t-set="title">Graph Plotting</t>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/graph layout"><i class="fa fa-home"/></a></li>
+
+                </ol>
+            </nav>
+        
+
+            <div class="locations-container">
+                <div>
+                    <h1 class="heading-stock-location">Green Houses Lands</h1>
+                </div>
+             
+                <div class="greenhouse-boxes" id="greenhouses-container">
+                    <t t-foreach="greenhouses_records" t-as="greenhouse">
+
+                        <div class="location-box">
+                            <span class="location-side-heading">Parent Location:</span><span class="location-name"><a t-att-href="'/graph/'+greenhouse.name"><t t-esc="greenhouse.name"/></a></span>
+                            <div class="zone-list">
+                                <div>
+                                    <span class="location-side-heading">Zones:</span>
+                                <!-- <div class="zone_names"> -->
+                                    <t t-foreach="greenhouses_zones_records" t-as="zones">
+
+                                        <t t-if="zones.location_id.name == greenhouse.name">
+                                             <span class="zone-area-values"><t  t-esc="zones.name"/>,</span> 
+                                         </t>
+                                     </t>
+                                 <!-- </div> -->
+
+                                </div>
+                                <div>
+                                    <span class="location-side-heading">Net Area In (sq'yds): </span><span class="zone-area-values"><t  t-esc="greenhouse.net_area"/></span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+          
+
+       
+                <div class="open-land-boxes">
+                    <div>
+                        <h1 class="heading-stock-location">Open Lands</h1>
+                    </div>
+                    <div class="greenhouse-boxes" id="greenhouses-container">
+                        <t t-foreach="openlands_records" t-as="openland">
+
+                            <div class="location-box">
+                                <span class="location-side-heading">Parent Location:</span><span class="location-name"><a t-att-href="'/graph/'+openland.name"><t t-esc="openland.name"/></a></span>
+                                <div class="zone-list">
+                                    <div>
+                                        <span class="location-side-heading">Zones:</span>
+                                    <!-- <div class="zone_names"> -->
+                                        <t t-foreach="openlands_zones_records" t-as="zones">
+
+                                            <t t-if="zones.location_id.name == openland.name">
+                                                 <span class="zone-area-values"><t  t-esc="zones.name"/>,</span> 
+                                             </t>
+                                         </t>
+                                     <!-- </div> -->
+
+                                    </div>
+                                    <div>
+                                        <span class="location-side-heading">Net Area In (sq'yds): </span><span class="zone-area-values"><t  t-esc="openland.net_area"/></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+          
+                </div>
+                
+
+                
+            </div>
+        </t>
+    </template>
+
+    <!-- ***********************zone greenhouse  template************************************************ -->
+
+
+    <template id="zones_greenhouse_template" name="greenhouse Zones Page">
+        <t t-call="website.layout">
+            <t t-set="title"><t t-esc="greenhouse"/></t>
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/graph layout"><i class="fa fa-home"/></a></li>
+                    <li class="breadcrumb-item"><a href="/graph">Net Houses</a></li>
+
+                </ol>
+            </nav>
+            <div class="zone-btn-container">
+                <div class="zones-container">
+                    <div>
+                        <h1 class="stock-head ">Zones for: <t t-esc="greenhouse"/></h1>
+                    </div>
+                    <div class="zone-boxes">
+                        <t t-foreach="greenhouse_zones_records" t-as="zone">
+                            <t t-set="z" t-value="zone.name"/>
+                            <div class="zone-box">
+                                <!-- <input type="checkbox" class="bed-checkbox" t-att-id="z"/> -->
+                                <a t-att-href="'/graph/' + greenhouse + '/' + z">
+
+                                    <div>
+                                        <div>
+                                            <span class="location-side-heading">Zone Name:</span><span class="location-name"><t t-esc="zone.name"/></span>
+
+                                        </div>
+                                    
+                                    
+                                        <span class="location-side-heading">Zone Area(sq'yds): </span><span class="zone-area-values"><t  t-esc="zone.net_area"/></span>
+                                    </div>
+                                </a>
+
+                            </div>
+                        </t>
+                    </div>
+                </div>
+               
+            </div>
+        </t>
+    </template>
+
+
+
+    <!-- ***********************zone openland  template************************************************ -->
+
+
+    <template id="zones_openland_template" name="openland Zones Page">
+        <t t-call="website.layout">
+            <t t-set="title"><t t-esc="openland"/></t>
+
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/graph layout"><i class="fa fa-home"/></a></li>
+                    <li class="breadcrumb-item"><a href="/graph">Net Houses</a></li>
+
+                </ol>
+            </nav>
+            <div class="zone-btn-container">
+                <div class="zones-container">
+                    <div>
+                        <h1 class="stock-head ">Zones for: <t t-esc="openland"/></h1>
+                    </div>
+                    <div class="zone-boxes">
+                        <t t-foreach="openland_zones_records" t-as="zone">
+                            <t t-set="z" t-value="zone.name"/>
+                            <!-- <input type="checkbox" class="bed-checkbox"/> -->
+                            <a t-att-href="'/graph/' + openland + '/' + z">
+
+                                <div class="zone-box">
+                                    <div>
+                                        <span class="location-side-heading">Zone Name:</span><span class="location-name"><t t-esc="zone.name"/></span>
+                                    </div>
+                                    <span class="location-side-heading">Zone Area(sq'yds): </span><span class="zone-area-values"><t  t-esc="zone.net_area"/></span>
+                                </div>
+                            </a>
+                        </t>
+                    </div>
+                </div>
+              
+            </div>
+        </t>
+    </template>
+
+
+    <!-- ************************************greenhouse crop-menure-pest**************************** -->
+    <template id="greenhouse_bed_info_template" name="greenhouse Bed info Page">
+        <t t-call="website.layout">
+            <t t-set="title"><t t-esc="greenhouse"/></t>
+            
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="graph layout"><i class="fa fa-home"/></a></li>
+                    <li class="breadcrumb-item"><a href="/graph">Net Houses</a></li>
+
+                    <li  class="breadcrumb-item"><a  t-att-href="'/graph/' + greenhouse">Zones</a></li>
+                </ol>
+            </nav>
+            <div class="full-container">
+
+                <div class="left-side-part">
+                    <div class="btn-group">
+                        <div class="filter-option-container">
+                            <!-- <a t-att-href="'/graph/' + greenhouse +'/'+ zone + '/crop-planning' " class="filter-option">Crop Planning</a> -->
+                            <div class="filter-option">
+                                <a t-att-href="'/graph/'+ greenhouse +'/'+zone +'/menure'" >
+
+                                    <div>
+                                        <button class="menure-pest" >Menure Information</button>
+                                    </div>
+                                
+                                </a>
+                                <a t-att-href="'/graph/'+ greenhouse +'/'+zone +'/pest'" >
+
+                                    <div>
+                                        <button class="menure-pest" >Pest Information</button>
+                                    </div>
+                                
+                                </a>
+                                <div>
+                                    <button id="add-harvest" class="menure-pest" t-att-data-greenhousename="greenhouse" t-att-data-zonename="zone">Add Daily Harvest</button>
+                                </div>
+                                <div >
+                                    <button id="add-menure" class="menure-pest" t-att-data-greenhousename="greenhouse" t-att-data-zonename="zone"> Add Menure</button>
+                                </div>
+                                <div>
+                                    <button id="add-pest" class="menure-pest" t-att-data-greenhousename="greenhouse" t-att-data-zonename="zone">Add Pest</button>
+                                </div>
+                               
+                            </div>
+                           
+
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+    <!-- ********************************openland crop-menure-pest list**********done********************** -->
+    <template id="openland_bed_info_template" name="openland Bed info Page">
+        <t t-call="website.layout">
+            <t t-set="title"><t t-esc="openland"/></t>
+            
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/graph layout"><i class="fa fa-home"/></a></li>
+                    <li class="breadcrumb-item"><a href="/graph">Net Houses</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' + openland">Zones</a></li>
+                </ol>
+            </nav>
+            <div class="full-container">
+
+                <div class="left-side-part">
+                    <div class="btn-group">
+                        <div class="filter-option-container">
+                            <div class="filter-option">
+                                <a t-att-href="'/graph/'+ openland +'/'+zone +'/menure'" >
+
+                                    <div>
+                                        <button class="menure-pest" >Menure Information</button>
+                                    </div>
+                                
+                                </a>
+                                <a t-att-href="'/graph/'+ openland +'/'+zone +'/pest'" >
+
+                                    <div>
+                                        <button class="menure-pest" >Pest Information</button>
+                                    </div>
+                                
+                                </a>
+                                <div>
+                                    <button id="add-harvest" class="menure-pest" t-att-data-greenhouse="openland" t-att-data-zonename="zone">Add Daily Harvest</button>
+                                </div>
+                                <div>
+
+                                    <button id="add-menure" class="menure-pest" t-att-data-greenhouse="openland" t-att-data-zonename="zone"> Add Menure</button>
+                                </div>
+                                <div>
+                                    <button id="add-pest" class="menure-pest" t-att-data-greenhouse="openland" t-att-data-zonename="zone">Add Pest</button>
+                                </div>
+                                
+                            </div>
+                            
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+<!-- *******************************greenhouse crop planning bed info done************************************ -->
+
+    <template id="greenhouse_crop_planning_info_template" name="greenhouse Bed crop planning info Page">
+        <t t-call="website.layout">
+            <t t-set="title"><t t-esc="greenhouse"/></t>
+            
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/graph layout"><i class="fa fa-home"/></a></li>
+                    <li class="breadcrumb-item"><a href="/graph">Net Houses</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' + greenhouse">Zones</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' + greenhouse+'/'+zone">Crop Planning</a></li>
+
+                </ol>
+            </nav>
+            <div class="full-container">
+
+                <div class="left-side-part">
+                    <div class="color-indicators">
+                        <h1 style="color:black; font-weight:bold; font-family: Robotic; font-size:15px;">Beds status</h1>
+                        <label><span class="color-box" style="background-color:grey;"></span>Bed is Empty</label><br/>
+                        <label><span class="color-box" style="background-color:#03131f;"></span>Crop is in Draft State</label><br/>
+                    </div>
+                </div>
+
+                <div class="middle-side-part">
+                    <h1 class="stock-head ">Beds for: <t t-esc="greenhouse"/> - <t t-esc="zone"/></h1>
+                    
+                    <div class="bed-boxes" >
+
+                        <t t-foreach="greenhouse_beds_records" t-as="bed_info">
+                            <t t-if="bed_info and len(bed_info)>=2"/>
+                            <div class="bed-item" t-att-data-bedname="bed_info.name" t-att-data-cropname="bed_info.planning_id.product_id.name" t-att-data-greenhousename="greenhouse" t-att-data-zonename="zone" t-att-data-bedstate="bed_info.planning_id.state" t-att-data-bedid="bed_info.id">
+                                <!-- <input type="checkbox" class="bed-checkbox"/> -->
+                                <div>
+                                    <span class="bed-name">Name:<t t-esc="bed_info.name"/></span><br/>
+                                    <span class="bed-name">Length:<t t-esc="bed_info.bed_length"/>(sq'ft)</span><br/>
+                                    <span class="bed-name">Crop:<t t-esc="bed_info.planning_id.product_id.name"/></span><br/>
+                                </div>
+                            </div>
+                        </t>
+            
+                        <t t-if="not greenhouse_beds_records">
+                            <div class="no-beds-container">
+                                <span class="no-records">There are no beds available in <t t-esc="zone"/></span><br/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+    <!-- ****************************openland crop planning bed info************************* -->
+    <template id="openland_crop_planning_info_template" name="openland Bed crop planning info Page">
+        <t t-call="website.layout">
+            <t t-set="title"><t t-esc="openland"/></t>
+            
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/graph layout"><i class="fa fa-home"/></a></li>
+                    <li class="breadcrumb-item"><a href="/graph">Net Houses</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' + openland">Zones</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' + openland+'/'+zone">Crop Planning</a></li>
+
+                </ol>
+            </nav>
+            <div class="full-container ">
+
+                <div class="left-side-part">
+                    <div class="color-indicators">
+                        <h1 style="color:black; font-weight:bold; font-family: Robotic; font-size:15px;">Beds status</h1>
+                        <label><span class="color-box" style="background-color:grey;"></span>Bed is Empty</label><br/>
+                        <label><span class="color-box" style="background-color:#03131f;"></span>Crop is in Draft State</label><br/>
+                    </div>
+                </div>
+
+                <div class="middle-side-part">
+                    <h1 class="stock-head ">Beds for: <t t-esc="openland"/> - <t t-esc="zone"/></h1>
+                    
+                    <div class="bed-boxes" >
+
+                        <t t-foreach="openland_beds_records" t-as="bed_info">
+                            <t t-if="bed_info and len(bed_info)>=2"/>
+                            <div class="bed-item" t-att-data-bedname="bed_info.name" t-att-data-cropname="bed_info.planning_id.product_id.name" t-att-data-greenhousename="openland" t-att-data-zonename="zone" t-att-data-bedstate="bed_info.planning_id.state" t-att-data-bedid="bed_info.id">
+                                <div>
+                                    <span class="bed-name">Name:<t t-esc="bed_info.name"/></span><br/>
+                                    <span class="bed-name">Length:<t t-esc="bed_info.bed_length"/>(sq'ft)</span><br/>
+                                    <span class="bed-name">Crop:<t t-esc="bed_info.planning_id.product_id.name"/></span><br/>
+                                </div>
+                            </div>
+                        </t>
+            
+                        <t t-if="not openland_beds_records">
+                            <div class="no-beds-container">
+                                <span class="no-records">There are no beds available in <t t-esc="zone"/></span><br/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ***********************greenhouse menure bed info*********************************************************** -->
+     <template id="greenhouse_menure_info_template" name="greenhouse Bed Menure Info Page">
+        <t t-call="website.layout">
+            <t t-set="title"><t t-esc="greenhouse"/></t>
+            
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/graph layout"><i class="fa fa-home"/></a></li>
+                    <li class="breadcrumb-item"><a href="/graph">Net Houses</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' + greenhouse">Zones</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' + greenhouse+'/'+zone">Menure</a></li>
+
+                </ol>
+            </nav>
+             <div class="full-container ">
+
+                <div class="left-side-part">
+                    <div class="color-indicators">
+                        <h1 style="color:black; font-weight:bold; font-family: Robotic; font-size:25px;">Beds status</h1>
+                        <label><span class="color-box" style="background-color:#aa4008;"></span>Menure</label><br/>
+                        <label><span class="color-box" style="background-color:#529d25;"></span>No Menure</label><br/>
+
+                        <label><span class="color-box" style="background-color:#585e32;"></span>No Crop</label><br/>
+                    </div>
+                </div>
+
+                <div class="middle-side-part">
+                    <h1 class="stock-head ">Beds for: <t t-esc="greenhouse"/> - <t t-esc="zone"/></h1>
+                    
+                    <div class="bed-boxes" >
+
+                        <t t-foreach="greenhouse_beds_records" t-as="bed_info">
+                            <t t-if="bed_info and len(bed_info)>=2"/>
+                            <div class="bed-item" t-att-data-bedname="bed_info.name" t-att-data-cropname="bed_info.planning_id.product_id.name" t-att-data-greenhousename="greenhouse" t-att-data-zonename="zone" t-att-data-bedstate="bed_info.planning_id.state" t-att-data-menurestate="bed_info.menure_id" t-att-data-bedid="bed_info.id">
+                                <!-- <input type="checkbox" class="bed-checkbox"/> -->
+                                <div>
+                                    <span class="bed-name"><span class="side-heading">Name:</span><t t-esc="bed_info.name"/></span><br/>
+                                    <span class="bed-name"><span class="side-heading">Length:</span><t t-esc="bed_info.bed_length"/>(ft's)</span><br/>
+                                    <t t-if="bed_info.planning_id.product_id">
+                                        <span class="bed-name"><span class="side-heading">Crop:</span><t t-esc="bed_info.planning_id.product_id.name"/></span><br/>
+                                    </t>
+                                    <t t-if="bed_info.menure_id.product_id_menure">
+                                        <span class="bed-name">
+                                            <span class="side-heading">Menure:</span>
+                                            <ol>
+                                                <t t-foreach="bed_info.menure_id" t-as="menure">
+                                                    <li><t t-esc="menure.product_id_menure.name"/></li>
+                                                </t>
+                                            </ol>
+                                        </span><br/>
+                                    </t>
+
+                                </div>
+                            </div>
+                        </t>
+            
+                        <t t-if="not greenhouse_beds_records">
+                            <div class="no-beds-container">
+                                <span class="no-records">There are no beds available in <t t-esc="zone"/></span><br/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+    <!-- ******************************openland menure info bed********************************** -->
+    <template id="openland_menure_info_template" name="openland Bed Menure Info Page">
+        <t t-call="website.layout">
+            <t t-set="title"><t t-esc="openland"/></t>
+            
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/graph layout"><i class="fa fa-home"/></a></li>
+                    <li class="breadcrumb-item"><a href="/graph">Net Houses</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' + openland">Zones</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' + openland+'/'+zone">Menure</a></li>
+
+                </ol>
+            </nav>
+            <div class="full-container">
+
+                <div class="left-side-part">
+                    <div class="color-indicators">
+                        <h1 style="color:black; font-weight:bold; font-family: Robotic; font-size:25px;">Beds status</h1>
+                        <label><span class="color-box" style="background-color:#ad0a1b;"></span>Menure</label><br/>
+                        <label><span class="color-box" style="background-color:#529d25;"></span>No Menure</label><br/>
+                        <label><span class="color-box" style="background-color:#585e32;"></span>No Crop</label><br/>
+                    </div>
+                </div>
+
+            <div class="middle-side-part">
+                    <h1 class="stock-head ">Beds for: <t t-esc="openland"/> - <t t-esc="zone"/></h1>
+                    
+                    <div class="bed-boxes" >
+
+                        <t t-foreach="openland_beds_records" t-as="bed_info">
+                            <t t-if="bed_info and len(bed_info)>=2"/>
+                            <div class="bed-item" t-att-data-bedname="bed_info.name" t-att-data-cropname="bed_info.planning_id.product_id.name" t-att-data-greenhousename="openland" t-att-data-zonename="zone" t-att-data-bedstate="bed_info.planning_id.state" t-att-data-menurestate="bed_info.menure_id" t-att-data-bedid="bed_info.id">
+                                <!-- <input type="checkbox" class="bed-checkbox"/> -->
+                                <div>
+                                    <span class="bed-name"><span class="side-heading">Name:</span><t t-esc="bed_info.name"/></span><br/>
+                                    <span class="bed-name"><span class="side-heading">Length:</span><t t-esc="bed_info.bed_length"/>(ft's)</span><br/>
+                                    <t t-if="bed_info.planning_id.product_id">
+                                        <span class="bed-name"><span class="side-heading">Crop:</span><t t-esc="bed_info.planning_id.product_id.name"/></span><br/>
+                                    </t>
+                                    <t t-if="bed_info.menure_id.product_id_menure">
+                                        <span class="bed-name">
+                                            <span class="side-heading">Menure:</span>
+                                            <ol>
+                                                <t t-foreach="bed_info.menure_id" t-as="menure">
+                                                    <li><t t-esc="menure.product_id_menure.name"/></li>
+                                                </t>
+                                            </ol>
+                                        </span><br/>
+                                    </t>
+                                    
+                                </div>
+                            </div>
+                        </t>
+            
+                        <t t-if="not openland_beds_records">
+                            <div class="no-beds-container">
+                                <span class="no-records">There are no beds available in <t t-esc="zone"/></span><br/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <!-- *********************** geenhouse pest bed info******************************************************* -->
+
+    <template id="greenhouse_pest_info_template" name="greenhouse Bed Pest Info Page">
+        <t t-call="website.layout">
+            <t t-set="title"><t t-esc="greenhouse"/></t>
+            
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/graph layout"><i class="fa fa-home"/></a></li>
+                    <li class="breadcrumb-item"><a href="/graph">Net Houses</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' + greenhouse">Zones</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' + greenhouse+'/'+zone">Pest</a></li>
+
+                </ol>
+            </nav>
+            <div class="full-container">
+
+                <div class="left-side-part">
+                    <div class="color-indicators">
+                        <h1 style="color:black; font-weight:bold; font-family: Robotic; font-size:25px;">Beds status</h1>
+                        <label><span class="color-box" style="background-color:#ad0a1b;"></span>Pest</label><br/>
+                        <label><span class="color-box" style="background-color:#529d25;"></span>No Pest</label><br/>
+                        <label><span class="color-box" style="background-color:#585e32;"></span>No Crop</label><br/>
+                     </div>
+                </div>
+
+                 <div class="middle-side-part">
+                    <h1 class="stock-head ">Beds for: <t t-esc="greenhouse"/> - <t t-esc="zone"/></h1>
+                    
+                    <div class="bed-boxes" >
+
+                        <t t-foreach="greenhouse_beds_records" t-as="bed_info">
+                            <t t-if="bed_info and len(bed_info)>=2"/>
+                            <div class="bed-item" t-att-data-bedname="bed_info.name" t-att-data-cropname="bed_info.planning_id.product_id.name" t-att-data-greenhousename="greenhouse" t-att-data-zonename="zone"  t-att-data-peststate="bed_info.pest_id"  t-att-data-bedstate="bed_info.planning_id.state" t-att-data-bedid="bed_info.id">
+                                <div>
+                                    <span class="bed-name"><span class="side-heading">Name:</span><t t-esc="bed_info.name"/></span><br/>
+                                    <span class="bed-name"><span class="side-heading">Length:</span><t t-esc="bed_info.bed_length"/>(ft's)</span><br/>
+                                    <t t-if="bed_info.planning_id.product_id">
+                                        <span class="bed-name"><span class="side-heading">Crop:</span><t t-esc="bed_info.planning_id.product_id.name"/></span><br/>
+                                    </t>
+                                    <t t-if="bed_info.pest_id.product_id_pest">
+                                        <span class="bed-name">
+                                            <span class="side-heading">Pest:</span>
+                                            <ol>
+                                                <t t-foreach="bed_info.pest_id" t-as="pest">
+                                                    <li><t t-esc="pest.product_id_pest.name"/></li>
+                                                </t>
+                                            </ol>
+                                        </span><br/>
+                                    </t>
+
+
+                                </div>
+                            </div>
+                        </t>
+            
+                        <t t-if="not greenhouse_beds_records">
+                            <div class="no-beds-container">
+                                <span class="no-records">There are no beds available in <t t-esc="zone"/></span><br/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+    
+    <!-- *******************************************openland pest info bed***************************** -->
+     <template id="openland_pest_info_template" name="openland Bed Pest Info Page">
+        <t t-call="website.layout">
+            <t t-set="title"><t t-esc="openland"/></t>
+            
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/graph layout"><i class="fa fa-home"/></a></li>
+                    <li class="breadcrumb-item"><a href="/graph">Net Houses</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' + openland">Zones</a></li>
+                    <li  class="breadcrumb-item"><a t-att-href="'/graph/' +openland+'/'+zone">Pest</a></li>
+
+                </ol>
+            </nav>
+            <div class="full-container">
+
+                <div class="left-side-part">
+                    <div class="color-indicators">
+                       <h1 style="color:black; font-weight:bold; font-family: Robotic; font-size:25px;">Beds status</h1>
+                        <label><span class="color-box" style="background-color:#ad0a1b;"></span>Pest</label><br/>
+                        <label><span class="color-box" style="background-color:#529d25;"></span>No Pest</label><br/>
+                        <label><span class="color-box" style="background-color:#585e32;"></span>No Crop</label><br/>
+                     </div>
+                </div>
+
+                <div class="middle-side-part">
+                    <h1 class="stock-head ">Beds for: <t t-esc="openland"/> - <t t-esc="zone"/></h1>
+                    
+                    <div class="bed-boxes" >
+
+                        <t t-foreach="openland_beds_records" t-as="bed_info">
+                            <t t-if="bed_info and len(bed_info)>=2"/>
+                            <div class="bed-item" t-att-data-bedname="bed_info.name" t-att-data-cropname="bed_info.planning_id.product_id.name" t-att-data-greenhousename="openland" t-att-data-zonename="zone" t-att-data-bedstate="bed_info.planning_id.state"  t-att-data-peststate="bed_info.pest_id"  t-att-data-bedid="bed_info.id">
+                                <div>
+                                    <span class="bed-name"><span class="side-heading">Name:</span><t t-esc="bed_info.name"/></span><br/>
+                                    <span class="bed-name"><span class="side-heading">Length:</span><t t-esc="bed_info.bed_length"/>(ft's)</span><br/>
+                                   <t t-if="bed_info.planning_id.product_id">
+                                        <span class="bed-name"><span class="side-heading">Crop:</span><t t-esc="bed_info.planning_id.product_id.name"/></span><br/>
+                                    </t>
+                                    <t t-if="bed_info.pest_id.product_id_pest">
+                                        <span class="bed-name">
+                                            <span class="side-heading">Pest:</span>
+                                            <ol>
+                                                <t t-foreach="bed_info.pest_id" t-as="pest">
+                                                    <li><t t-esc="pest.product_id_pest.name"/></li>
+                                                </t>
+                                            </ol>
+                                        </span><br/>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+            
+                        <t t-if="not openland_beds_records">
+                            <div class="no-beds-container">
+                                <span class="no-records">There are no beds available in <t t-esc="zone"/></span><br/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+
+
+    
+</odoo>

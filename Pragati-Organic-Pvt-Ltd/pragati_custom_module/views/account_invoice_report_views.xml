@@ -1,0 +1,27 @@
+<odoo>
+	<record id="view_account_inovice_report_tree_inherited" model="ir.ui.view">
+        <field name="name">account.invoice.report.inherited</field>
+        <field name="model">account.invoice.report</field>
+        <field name="inherit_id" ref="account.account_invoice_report_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='product_id']" position="after">
+                <field name="l10n_in_hsn_code"/>
+                <field name="sale_price_product"/>
+            </xpath>
+            <xpath expr="//tree/field[@name='price_subtotal']" position="after">
+                <field name="sgst_tax_char"/>
+                <field name="sgst_tax"/>
+                <field name="cgst_tax_char"/>
+                <field name="cgst_tax"/>
+                <field name="igst_tax_char"/>
+                <field name="igst_tax"/>
+                <field name="rem_tax_char"/>
+                <field name="remaining_tax"/>
+            </xpath>
+            <xpath expr="//tree/field[@name='partner_id']" position="after">
+                <field name="gstin_number"/>
+                <field name="l10n_in_gst_treatment"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
